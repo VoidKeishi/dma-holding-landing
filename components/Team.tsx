@@ -3,7 +3,7 @@
 import { useState, useEffect, useCallback } from "react"
 import Image from "next/image"
 import { motion } from "framer-motion"
-import { X } from "lucide-react"
+import { Compass, Landmark, Pickaxe, X } from "lucide-react"
 import {
   fadeInUp,
   fadeIn,
@@ -12,6 +12,30 @@ import {
   viewportOnce,
 } from "@/lib/animations"
 import { teamMembers, type TeamMember } from "@/data/team"
+
+const groups = [
+  {
+    id: "board",
+    icon: Landmark,
+    title: "Board of Directors",
+    description:
+      "Leadership driving DMA Holdings’ strategic vision and operations",
+  },
+  {
+    id: "advisory",
+    icon: Compass,
+    title: "Advisory Board",
+    description:
+      "Industry leaders providing strategic oversight and independent advice",
+  },
+  {
+    id: "technical",
+    icon: Pickaxe,
+    title: "Senior Technical Advisors",
+    description:
+      "JORC and NI 43-101 specialists ensuring technical excellence",
+  },
+] as const
 
 function MemberModal({
   member,
@@ -123,11 +147,47 @@ function MemberCard({
   )
 }
 
+function GroupHeader({
+  icon: Icon,
+  title,
+  description,
+}: {
+  icon: typeof Landmark
+  title: string
+  description: string
+}) {
+  return (
+    <motion.div
+      className="mb-8 md:mb-10"
+      initial="initial"
+      whileInView="animate"
+      viewport={viewportOnce}
+    >
+      <motion.div
+        className="flex flex-col items-center gap-3 sm:flex-row sm:justify-center sm:gap-4"
+        {...fadeInUp}
+      >
+        <div className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-lg bg-dma-gold/10">
+          <Icon className="h-6 w-6 text-dma-gold" strokeWidth={1.5} />
+        </div>
+        <h2 className="text-center text-2xl font-bold text-dma-dark sm:text-left md:text-3xl">
+          {title}
+        </h2>
+      </motion.div>
+
+      <motion.p
+        className="mx-auto mt-3 max-w-xl text-center text-sm text-dma-slate md:text-base"
+        {...fadeInUp}
+        transition={{ duration: 0.6, delay: 0.1 }}
+      >
+        {description}
+      </motion.p>
+    </motion.div>
+  )
+}
+
 export default function Team() {
   const [selectedMember, setSelectedMember] = useState<TeamMember | null>(null)
-
-  const leader = teamMembers[0]
-  const advisors = teamMembers.slice(1)
 
   return (
     <>
@@ -171,46 +231,61 @@ export default function Team() {
       {/* Team content */}
       <section className="bg-dma-ice py-12 md:py-16">
         <div className="container-custom">
-          {/* Featured leader — centered */}
-          <motion.div
-            className="mx-auto max-w-3xl"
-            {...fadeInUp}
-            initial="initial"
-            whileInView="animate"
-            viewport={viewportOnce}
-          >
-            <MemberCard
-              member={leader}
-              onClick={() => setSelectedMember(leader)}
-            />
-          </motion.div>
+          {groups.map((group, groupIndex) => {
+            const members = teamMembers.filter((m) => m.category === group.id)
+            if (members.length === 0) return null
 
-          {/* Gold divider */}
-          <motion.div
-            className="mx-auto my-10 h-px w-24 bg-dma-gold/40 md:my-12"
-            {...fadeIn}
-            initial="initial"
-            whileInView="animate"
-            viewport={viewportOnce}
-          />
+            // The board lead is featured on his own row; everyone else sits in the grid.
+            const featured = group.id === "board" ? members[0] : null
+            const gridMembers = featured ? members.slice(1) : members
 
-          {/* Advisory & Technical — 2x2 grid */}
-          <motion.div
-            className="grid grid-cols-1 gap-4 sm:gap-6 md:grid-cols-2"
-            variants={staggerContainer}
-            initial="initial"
-            whileInView="animate"
-            viewport={viewportOnce}
-          >
-            {advisors.map((member) => (
-              <motion.div key={member.id} variants={staggerItem}>
-                <MemberCard
-                  member={member}
-                  onClick={() => setSelectedMember(member)}
+            return (
+              <div
+                key={group.id}
+                className={groupIndex > 0 ? "mt-14 md:mt-20" : ""}
+              >
+                <GroupHeader
+                  icon={group.icon}
+                  title={group.title}
+                  description={group.description}
                 />
-              </motion.div>
-            ))}
-          </motion.div>
+
+                {featured && (
+                  <motion.div
+                    className="mx-auto mb-4 max-w-3xl sm:mb-6"
+                    {...fadeInUp}
+                    initial="initial"
+                    whileInView="animate"
+                    viewport={viewportOnce}
+                  >
+                    <MemberCard
+                      member={featured}
+                      onClick={() => setSelectedMember(featured)}
+                    />
+                  </motion.div>
+                )}
+
+                {gridMembers.length > 0 && (
+                  <motion.div
+                    className="grid grid-cols-1 gap-4 sm:gap-6 md:grid-cols-2"
+                    variants={staggerContainer}
+                    initial="initial"
+                    whileInView="animate"
+                    viewport={viewportOnce}
+                  >
+                    {gridMembers.map((member) => (
+                      <motion.div key={member.id} variants={staggerItem}>
+                        <MemberCard
+                          member={member}
+                          onClick={() => setSelectedMember(member)}
+                        />
+                      </motion.div>
+                    ))}
+                  </motion.div>
+                )}
+              </div>
+            )
+          })}
         </div>
       </section>
 

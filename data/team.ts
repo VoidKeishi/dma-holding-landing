@@ -21,6 +21,28 @@ export const teamMembers: TeamMember[] = [
       'Process Engineer with over 31 years\u2019 mining experience across multiple jurisdictions. Strong background in executive leadership, engineering, mining operations, and project delivery, with a Southeast Asia focus across coal, nickel, gold, and copper.',
   },
   {
+    id: 'hai-nguyen-ngoc',
+    name: 'Hai Nguyen Ngoc',
+    jobTitle: 'Director',
+    category: 'board',
+    image: '/team/hai-nguyen-ngoc.png',
+    shortBio:
+      'Geologist with a Master of Science in Geology and over 20 years’ experience across exploration and mine geology management.',
+    fullBio:
+      'Geologist with a Master of Science in Geology and over 20 years’ experience across exploration and mine geology management. Strong technical capability with proficiency in industry-standard geological software, extensive experience designing and managing EM, DHEM, and 3D IP programs, and a deep understanding of Vietnamese reserve reporting requirements and JORC standards.',
+  },
+  {
+    id: 'thanh-nguyen-van',
+    name: 'Thanh Nguyen Van',
+    jobTitle: 'Director',
+    category: 'board',
+    image: '/team/thanh-nguyen-van.jpg',
+    shortBio:
+      'Mining Engineer with 13 years of hands-on experience across open pit and underground operations in Vietnam, Laos, and Cambodia.',
+    fullBio:
+      'Mining Engineer with 13 years of hands-on experience across open pit and underground operations in Vietnam, Laos, and Cambodia. Strong technical capability supported by proficiency across industry-standard mining software and extensive experience in permitting and licensing mining projects in Vietnam.',
+  },
+  {
     id: 'jeremy-ayre',
     name: 'Jeremy Ayre',
     jobTitle: 'Senior Advisor - Strategy',

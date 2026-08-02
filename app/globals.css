@@ -16,6 +16,8 @@
   --color-sky: #9DCAD6;
   --color-gold: #C49A2A;
   --color-green: #2D7D6A;
+  /* Muted brick red — status notes on the corporate structure chart */
+  --color-alert: #B03A2E;
 
   /* Interactive */
   --color-link: #2D7D6A;
@@ -34,6 +36,7 @@
   --color-dma-sky: #9DCAD6;
   --color-dma-gold: #C49A2A;
   --color-dma-green: #2D7D6A;
+  --color-dma-alert: #B03A2E;
 }
 
 html {
