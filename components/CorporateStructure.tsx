@@ -1,6 +1,7 @@
 "use client"
 
 import { motion } from "framer-motion"
+import { Building2, Globe2, HardHat } from "lucide-react"
 import { fadeInUp, fadeIn, staggerContainer, staggerItem, viewportOnce } from "@/lib/animations"
 
 const INTRO =
@@ -60,6 +61,72 @@ const THIRD_PARTIES = [
 
 const SERVICE_LABEL = "Provides Mining Services"
 
+// Plain-language reading of the chart — one card per structural idea.
+const PILLARS = [
+  {
+    icon: Building2,
+    title: "Singapore Holding Company",
+    description:
+      "Discovery Minerals Asia is the group parent, incorporated in Singapore, holding the equity in each operating and investment entity.",
+  },
+  {
+    icon: Globe2,
+    title: "Country Investment Companies",
+    description:
+      "Wholly owned companies in Vietnam, Laos and Cambodia are the structures through which the group holds equity in projects in each country.",
+  },
+  {
+    icon: HardHat,
+    title: "Integrated Mining Services",
+    description:
+      "Mining Services Vietnam (MSV), 91% owned, provides mining services to the group’s investment companies and to third parties across the region.",
+  },
+] as const
+
+// Entity register — every row is stated on, or directly read from, the group chart.
+const REGISTER = [
+  {
+    entity: "Discovery Minerals Asia",
+    jurisdiction: "Singapore",
+    ownership: "Parent",
+    role: "Group holding company",
+    status: null,
+  },
+  {
+    entity: "Mining Services Vietnam (MSV)",
+    jurisdiction: "Vietnam",
+    ownership: "91%",
+    role: "Mining services provider",
+    status: null,
+  },
+  {
+    entity: "Investment Company — Vietnam",
+    jurisdiction: "Vietnam",
+    ownership: "100%",
+    role: "Owns equity in projects in Vietnam",
+    status: "To be established",
+  },
+  {
+    entity: "Investment Company — Laos",
+    jurisdiction: "Laos",
+    ownership: "100%",
+    role: "Owns equity in projects in Laos",
+    status: "In the process of establishing",
+  },
+  {
+    entity: "Investment Company — Cambodia",
+    jurisdiction: "Cambodia",
+    ownership: "100%",
+    role: "Owns equity in projects in Cambodia",
+    status: "In the process of establishing",
+  },
+] as const
+
+const REGISTER_FOOTNOTE =
+  "Third parties in Vietnam, Laos, Cambodia and elsewhere are clients of MSV’s mining services, not entities within the group."
+
+const TOPO_TEXTURE = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Ccircle cx='120' cy='120' r='30' fill='none' stroke='%232C5F73' stroke-width='0.5'/%3E%3Ccircle cx='120' cy='120' r='55' fill='none' stroke='%232C5F73' stroke-width='0.4'/%3E%3Ccircle cx='120' cy='120' r='80' fill='none' stroke='%232C5F73' stroke-width='0.3'/%3E%3Ccircle cx='120' cy='120' r='110' fill='none' stroke='%232C5F73' stroke-width='0.2'/%3E%3C/svg%3E")`
+
 /* Brand palette — mirrors the tokens in app/globals.css */
 const C = {
   teal: "#2C5F73",
@@ -69,6 +136,44 @@ const C = {
   slate: "#8A9BA1",
   dark: "#1E3A4F",
   alert: "#B03A2E",
+}
+
+function SectionHeader({
+  kicker,
+  title,
+}: {
+  kicker: string
+  title: string
+}) {
+  return (
+    <motion.div
+      className="text-center"
+      initial="initial"
+      whileInView="animate"
+      viewport={viewportOnce}
+    >
+      <motion.p
+        className="mb-3 text-xs font-medium uppercase tracking-[2px] text-dma-slate"
+        {...fadeInUp}
+      >
+        {kicker}
+      </motion.p>
+
+      <motion.h2
+        className="text-3xl font-bold uppercase tracking-[1px] text-dma-teal md:text-4xl"
+        {...fadeInUp}
+        transition={{ duration: 0.6, delay: 0.1 }}
+      >
+        {title}
+      </motion.h2>
+
+      <motion.div
+        className="mx-auto mt-4 h-0.5 w-16 bg-dma-gold"
+        {...fadeInUp}
+        transition={{ duration: 0.6, delay: 0.2 }}
+      />
+    </motion.div>
+  )
 }
 
 function StructureDiagram() {
@@ -403,6 +508,67 @@ function StructureCards() {
   )
 }
 
+function EntityRegister() {
+  return (
+    <motion.div
+      className="overflow-hidden rounded-lg border border-dma-sky bg-white shadow-[0_2px_8px_rgba(30,58,79,0.06)]"
+      {...fadeInUp}
+      initial="initial"
+      whileInView="animate"
+      viewport={viewportOnce}
+    >
+      <table className="w-full border-collapse text-left">
+        <thead>
+          <tr className="bg-dma-teal/5">
+            {["Entity", "Jurisdiction", "Group ownership", "Role", "Status"].map(
+              (heading) => (
+                <th
+                  key={heading}
+                  scope="col"
+                  className="px-6 py-4 text-xs font-semibold uppercase tracking-[1px] text-dma-teal"
+                >
+                  {heading}
+                </th>
+              )
+            )}
+          </tr>
+        </thead>
+        <tbody>
+          {REGISTER.map((row) => (
+            <tr
+              key={row.entity}
+              className="border-t border-dma-sky/50 align-top"
+            >
+              <th
+                scope="row"
+                className="px-6 py-4 text-sm font-semibold text-dma-dark"
+              >
+                {row.entity}
+              </th>
+              <td className="px-6 py-4 text-sm text-dma-dark/80">
+                {row.jurisdiction}
+              </td>
+              <td className="px-6 py-4 text-sm font-semibold text-dma-teal">
+                {row.ownership}
+              </td>
+              <td className="px-6 py-4 text-sm text-dma-dark/80">{row.role}</td>
+              <td className="px-6 py-4 text-sm">
+                {row.status ? (
+                  <span className="inline-block rounded-full bg-dma-alert/10 px-2.5 py-1 text-xs font-semibold text-dma-alert">
+                    {row.status}
+                  </span>
+                ) : (
+                  <span className="text-dma-slate">—</span>
+                )}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </motion.div>
+  )
+}
+
 function Legend() {
   return (
     <div className="mt-8 flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-xs text-dma-dark/70 md:mt-10 md:text-sm">
@@ -478,26 +644,94 @@ export default function CorporateStructure() {
         </div>
       </section>
 
-      {/* Intro */}
-      <section className="bg-white py-12 md:py-16">
-        <div className="container-custom">
+      {/* Platform overview */}
+      <section className="relative bg-white py-20 md:py-28">
+        <div
+          className="absolute inset-0 pointer-events-none opacity-[0.012]"
+          style={{
+            backgroundImage: TOPO_TEXTURE,
+            backgroundSize: "240px 240px",
+          }}
+        />
+
+        <div className="container-custom relative">
+          <SectionHeader
+            kicker="Platform Overview"
+            title="A Southeast Asian Platform"
+          />
+
           <motion.p
-            className="mx-auto max-w-4xl text-center text-base leading-relaxed text-dma-dark md:text-lg md:leading-[1.6]"
+            className="mx-auto mt-8 max-w-3xl text-center text-base leading-relaxed text-dma-dark md:text-lg md:leading-[1.6]"
             {...fadeInUp}
             initial="initial"
             whileInView="animate"
             viewport={viewportOnce}
+            transition={{ duration: 0.6, delay: 0.3 }}
           >
             {INTRO}
           </motion.p>
         </div>
       </section>
 
-      {/* Diagram */}
-      <section className="bg-dma-ice py-12 md:py-16">
+      {/* Structure at a glance */}
+      <section className="bg-dma-ice py-20 md:py-28">
         <div className="container-custom">
+          <SectionHeader
+            kicker="How It Fits Together"
+            title="Structure at a Glance"
+          />
+
           <motion.div
-            className="rounded-lg border border-dma-sky bg-white p-4 shadow-[0_2px_8px_rgba(30,58,79,0.06)] sm:p-6 md:p-10"
+            className="mt-10 grid gap-4 sm:mt-14 sm:gap-6 md:grid-cols-3"
+            variants={staggerContainer}
+            initial="initial"
+            whileInView="animate"
+            viewport={viewportOnce}
+          >
+            {PILLARS.map((pillar) => (
+              <motion.div
+                key={pillar.title}
+                variants={staggerItem}
+                className="rounded-lg border border-dma-sky bg-white p-5 shadow-[0_2px_8px_rgba(30,58,79,0.06)] transition-all duration-200 sm:p-8 md:hover:-translate-y-0.5 md:hover:border-dma-gold md:hover:shadow-[0_8px_24px_rgba(30,58,79,0.12)]"
+              >
+                <div className="mb-6 flex h-12 w-12 items-center justify-center rounded-lg bg-dma-gold/10">
+                  <pillar.icon
+                    className="h-6 w-6 text-dma-gold"
+                    strokeWidth={1.5}
+                  />
+                </div>
+
+                <h3 className="text-xl font-semibold text-dma-dark">
+                  {pillar.title}
+                </h3>
+
+                <p className="mt-3 text-sm leading-relaxed text-dma-dark/80">
+                  {pillar.description}
+                </p>
+              </motion.div>
+            ))}
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Group chart */}
+      <section className="relative overflow-hidden bg-white py-20 md:py-28">
+        <div
+          className="absolute inset-0 pointer-events-none opacity-[0.012]"
+          style={{
+            backgroundImage: TOPO_TEXTURE,
+            backgroundSize: "240px 240px",
+          }}
+        />
+
+        <div className="container-custom relative">
+          <SectionHeader
+            kicker="Ownership & Services"
+            title="Group Structure"
+          />
+
+          <motion.div
+            className="mt-10 sm:mt-14"
             {...fadeInUp}
             initial="initial"
             whileInView="animate"
@@ -509,9 +743,30 @@ export default function CorporateStructure() {
             <div className="lg:hidden">
               <StructureCards />
             </div>
-
-            <Legend />
           </motion.div>
+
+          <Legend />
+        </div>
+      </section>
+
+      {/* Entity register — the diagram's card flow already carries this on smaller screens */}
+      <section className="hidden bg-dma-ice py-20 md:py-28 lg:block">
+        <div className="container-custom">
+          <SectionHeader kicker="Group Companies" title="Entity Register" />
+
+          <div className="mt-10 sm:mt-14">
+            <EntityRegister />
+
+            <motion.p
+              className="mt-6 text-center text-sm text-dma-dark/70"
+              {...fadeInUp}
+              initial="initial"
+              whileInView="animate"
+              viewport={viewportOnce}
+            >
+              {REGISTER_FOOTNOTE}
+            </motion.p>
+          </div>
         </div>
       </section>
     </>
