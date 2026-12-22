@@ -80,7 +80,7 @@ export const teamMembers: TeamMember[] = [
     name: 'Chris Ramsay',
     jobTitle: 'Senior Technical Advisor \u2013 JORC & NI43-101 Resources',
     category: 'technical',
-    image: '/team/chris-ramsay.png',
+    image: '/team/chris-ramsay.jpg',
     shortBio:
       'Senior geologist and resource estimation specialist with extensive experience in JORC and NI43-101 resource reporting across Southeast Asia.',
     fullBio:
