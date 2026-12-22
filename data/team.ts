@@ -43,15 +43,15 @@ export const teamMembers: TeamMember[] = [
       'Mining Engineer with 13 years of hands-on experience across open pit and underground operations in Vietnam, Laos, and Cambodia. Strong technical capability supported by proficiency across industry-standard mining software and extensive experience in permitting and licensing mining projects in Vietnam.',
   },
   {
-    id: 'jeremy-ayre',
-    name: 'Jeremy Ayre',
+    id: 'dr-chris-swindells',
+    name: 'Dr. Chris Swindells',
     jobTitle: 'Senior Advisor - Strategy',
     category: 'advisory',
-    image: '/team/jeremy-ayre.png',
+    image: '/team/dr-chris-swindells.png',
     shortBio:
-      'Over 35 years\u2019 experience spanning mining, consulting, investment, and entrepreneurship.\nCo-founder of AWR Lloyd.',
+      'Senior engineering and environmental professional with over 45 years\u2019 experience leading technical teams across mining and infrastructure.',
     fullBio:
-      'Jeremy Ayre brings over 35 years\u2019 experience spanning mining, consulting, investment, and entrepreneurship. He is a co-founder of AWR Lloyd, a boutique strategic consulting and M&A advisory firm operating across South-East Asia, with a strong focus on the energy and mining sectors. He has co-founded a London-listed private equity fund and, more recently, established a remote power generation business. Jeremy\u2019s work centres on strategic advisory, capital structuring, and the development of resilient, long-term businesses.',
+      'Senior engineering and environmental professional with over 45 years\u2019 experience leading technical teams across the mining and infrastructure sectors. Former senior executive at Golder Associates, where he held multiple leadership roles across Australia, Asia and Africa for over 32 years, including leading the Mining Services team in EMEA and APAC and globally.',
   },
   {
     id: 'scott-williamson',
